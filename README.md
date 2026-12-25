@@ -25,7 +25,7 @@ Three public NITs downloaded on 25 December 2026, run with `--today 2026-12-25`:
 All three came out at exactly 2% EMD on estimated cost, which is the CPWD norm, so the numbers can be checked against each other.
 
 ```
-$ python3 nit_reader.py samples_trim/nit_esic_warangal.txt --today 2026-12-25
+$ python3 nit_reader.py nit_esic_warangal.txt --today 2026-12-25
 NIT                10/2026-27/PMD/RO-HYD/TG/ARM/C-4
 Work               Annual Repair and Maintenance (ARM) of Civil works of ESIS Hospital, Warangal for a period of one year
 Estimated cost     Rs 2,670,003
@@ -40,7 +40,7 @@ Turnover bar       Rs 1,335,002
 With a contractor profile it answers the question a bid team actually asks:
 
 ```
-$ python3 nit_reader.py samples_trim/nit_esic_warangal.txt --profile profile.json --json
+$ python3 nit_reader.py nit_esic_warangal.txt --profile profile.json --json
 {
   "bid_end": "2026-12-31T16:00:00",
   "checks": {
@@ -66,7 +66,7 @@ $ python3 nit_reader.py samples_trim/nit_esic_warangal.txt --profile profile.jso
 And a folder at once, soonest deadline first:
 
 ```
-$ python3 nit_reader.py --batch samples_trim --today 2026-12-25
+$ python3 nit_reader.py --batch ./tenders --today 2026-12-25
 file,nit_no,work,estimated_cost,emd,bid_end,days_left,turnover_required
 nit_esic_warangal.txt,10/2026-27/PMD/RO-HYD/TG/ARM/C-4,Annual Repair and Maintenance (ARM) of Civil works of ESIS Hospital; Warangal,2670003,53400,2026-12-31 16:00,6,1335002
 nit_esic_sanathnagar.txt,W-17013/8/2026-PMD; Comp No. 1590537,Annual Repairs and Maintenance ARM of (Civil) Works of ESIC Medical College,41081968,821639,2026-06-12 15:00,-196,20540984
@@ -93,4 +93,4 @@ No dependencies beyond the standard library. `pdftotext` (poppler-utils) is only
 - The eligibility extraction is a starting point: it pulls the turnover bar, similar-work values and solvency amount when they are written in one line. A full compliance map needs the clause text, not just the number.
 - Tested on CPWD, ESIC and MoEF&CC style notices. A new department's format usually needs one more label variant in `FIELDS`.
 
-Samples in `samples_trim/` are excerpts of three public NITs, cut to the header pages so the repo stays small.
+`--selftest` parses the header excerpts of those three public NITs, embedded at the bottom of `nit_reader.py`, and checks the numbers above.

@@ -8,7 +8,7 @@ deadline, opening time) sit in tables that look different on every portal.
 This reads the notice text, pulls those fields out, and checks them against a
 contractor profile. Output is JSON so it can feed a CRM, a sheet or an alert.
 
-    python3 nit_reader.py samples_trim/nit_esic_warangal.txt
+    python3 nit_reader.py nit_esic_warangal.txt
     python3 nit_reader.py tender.pdf --profile profile.json --json
     python3 nit_reader.py --selftest
 
@@ -271,22 +271,28 @@ def to_json(record, check):
 
 # ---------------------------------------------------------------------- selftest
 
+INLINE_SAMPLES = {
+    "warangal": "\u0c15\u0c3e\u0c30\u0c4d\u0c2e\u0c3f\u0c15 \u0c30\u0c3e\u0c1c\u0c4d\u0c2f \u0c2c\u0c40\u0c2e\u0c3e \u0c38\u0c02\u0c38\u0c25\n\n\u0c15\u0c3e\u0c30\u0c4d\u0c2e\u0c3f\u0c15 \u0c2e\u0c30\u0c4d\u0c2e\u0c2f\u0c41 \u0c09\u0c2a\u0c3e\u0c27\u0c3f \u0c2e\u0c02\u0c24\u0c4d\u0c30\u0c3f\u0c24\u0c4d\u0c35 \u0c36\u0c3e\u0c16,\n\u0c2d\u0c3e\u0c30\u0c24\u0c4d \u0c24\u0c4d\u0c30\u0c30\u0c2d\u0c41\u0c24\u0c4d\u0c35 \u0c02\n\u0915\u0930\u094d\u092e\u091a\u093e\u0930\u0940 \u0930\u093e\u091c\u094d\u092f \u092c\u0940\u0930\u094d\u093e \u0928\u093f\u0917\u0930\u094d\n(\u0936\u094d\u0930\u0930\u094d \u090f\u0935\u0902 \u0930\u094b\u091c\u0917\u093e\u0930 \u0930\u094d\u0902\u0924\u094d\u0930\u093e\u0932\u092f,\u092d\u093e\u0930\u0924 \u0938\u0930\u0915\u093e\u0930 )\nEMPLOYEES\u2019 STATE INSURANCE CORPORATION\n(Ministry of Labour & Employment, **Govt. of India**)\n\n\u0c24\u0c4d\u0c30\u0c2a\u0c3e\u0c02\u0c24\u0c40\u0c2f \u0c15\u0c3e\u0c30\u0c3e\u0c2f \u0c32\u0c2f\u0c02/\u0915\u094d\u0937\u0947\u0924\u094d\u0930\u0940\u092f \u0915\u093e\u092f\u093e\u092e\u0932\u092f/Regional office\n\n5-9-23, \u0c39\u0c3f\u0c32\u0c4d\u200c\u0c2b\u0c4b\u0c30\u0c4d\u0c1f\u0c4d\u0c30\u0c4b\u0c21\u0c4d, \u0c06\u0c26\u0c30\u0c4d\u0c1f\u0c36 \u0c4d\u200c\u0c28\u0c17\u0c30\u0c4d\u0c1f, \u0c39\u0c48\u0c26\u0c30\u0c3e\u0c2c\u0c3e\u0c26\u0c4d-500063\n5-9-23, \u0928\u093f\u0932\u092b\u094b\u0930\u094d\u092e \u0930\u094b\u0921, \u0906\u0926\u0930\u094d\u092e\u093f\u0917\u0930, \u093f\u0948\u0926\u0930\u093e\u092c\u093e\u0926 -500063\n5-9-23, Hillfort Road, Adarshnagar, Hyderabad-500063\nPhone: 040-23232356/57/58/59\nEmail: rd-telangana@esic.gov.in\nWeb site: www.esic.gov.in/\n\n## NOTICE INVITING TENDER (NIT)\n\n**Certified that NIT contains 1 to 103 pages with up-to-date correction slips.**\n\n| Notice Inviting e-Tender No. | 10/2026-27/PMD/RO-HYD/TG/ARM/C-4 |\n| --- | --- |\n| **Name of Work** | Annual Repair and Maintenance (ARM) of Civil works of ESIS Hospital, Warangal for a period of one year. |\n| **Estimated Cost** | **\u20b9 26,70,003/-** |\n| **Earnest Money Deposit (EMD)** | **\u20b9 53,400/-** |\n| **Security Deposit** | **2.5% of the Tendered Value** |\n| **Time Allowed** | **12 Months** |\n| **Date of Start of Bid Submission** | **17.12.2026 at 09.00 AM** |\n| **Date of Pre bid Meeting** | **24.12.2026 at 11.00 AM** |\n| **Link for attending pre bid meeting online** | https://meet.mgovcloud.in/kngyProC2e or Meeting ID: 1875475422, Password: f89eGJ |\n| **Last Date & Time for Submission of Bids** | **31.12.2026 at 04.00 PM** |\n| **Date & Time of Opening of Technical Bids** | **01.01.2027 at 04.00 PM** |\n| **Date & Time of Opening of Financial Bids** | **Will be intimated to technically qualified Bidders in due course.** |\n\n## Executive Engineer (Civil) Regional Director ESIC-RO-HYDERABAD ESIC-RO-HYDERABAD\n\n1\n\n",
+    "sanathnagar": "e-Tender For NOTICE INVITING TENDER (NIT)\n\n| Notice Inviting e-Tender No. | | W-17013/8/2026-PMD, Comp No. 1590537 |\n| --- | --- | --- |\n| | Name of Work | Annual Repairs and Maintenance ARM of (Civil) Works of ESIC Medical College & Hospital and Staff Quarters at ESIC MCH Sanathnagar Hyderabad for the year 2026\u201327(One year) |\n| | Estimated Cost | Rs.4,10,81,968-00 |\n| Earnest Money Deposit (EMD) | | Rs.8,21,639-00 |\n| | Security Deposit | 2.5% of the Tendered Value |\n| Time Allowed(for return of SD) | | 12 Months after completion of contract. |\n| Date of Start of Bid Submission | | 22.05.2026, 3:00 PM |\n| Last Date & Time for Submission of Bids | | 12.06.2026, 3:00 PM |\n| Date & Time of Opening of Technical Bids | | 15.06.2026, 11:00 AM |\n| Date ,Time and address of Pre bid meeting | in Hybrid mode | 28.05.2026, 11:00 AM, ESIC, Medical College & Hospital, Sanathnagar, Hyderabad |\n| Date & Time of Opening of Financial Bids | | Will be intimated to technically qualified bidders in due course of time. |\n| Submission of hard copies of EMD | | The original EMD should be submitted in the PMD, ESIC, Medical College & Hospital, Sanathnagar, Hyderabad up to 03:00 PM on 12/06/2026 |\n| Experience Affidavit, Undertaking and other documents to the t Medical Tenderer. | Certificates, Registration College & Hospital | certificates, To be submitted during office hours within a week from the date of opening of Financial Bid. In case the last day by the Lowest happens to be closed holiday, these documents shall be submitted on next working day. |\n\n### Pre Bid Meeting link Schedule on 28.05.2026 @ 11: 00 AM https://esicmhhyd.webex.com/esicmhhyd/j.php?MTID=mb0ad8aa66c3ac68224f00ccf 3be663f8\n\nNOTICE INVITING e-TENDER\n\nNIT No.W-17013/8/2026-PMD,CompNo.1590537 Name of Work: Annual Repairs and Maintenance ARM of (Civil) Works of ESIC Medical College, Hospital and Staff Quarters at ESIC MCH Sanathnagar Hyderabad for the year 2026\u2013 27(One year). INDEX\n\n| Sl. No. | CONTENTS | Page No. |\n| --- | --- | --- |\n| 1 | NIT Particulars and Index | 1-2 |\n| 2 | Information & Instructions to bidders for e-tendering | 3-11 |\n| 3 | Notice Inviting e-Tender | 12-14 |\n| 4 | Integrity Pact | 15-21 |\n| 5 | Form of Undertaking | 22 |\n| 6 | Percentage rate Tender/Percentage rate Tender & Contract for Works (CPWD Form- 7/8) | 23-24 |\n| 7 | Proforma of Schedule A to F | 25-29 |\n| 8 | Additional and Special Conditions for Execution of Work | 30-34 |\n| 9 | Particular Specifications for Civil Work | 35-36 |\n| 10 | Special Conditions for Procurement of Cement | 37 |\n| 11 | Complaint Registration Form | 38-39 |\n| 12 | Checklist of Documents to be attached with Tender | 40 |\n| 13 | Form of Performance Security (Bank Guarantee) | 41 |\n| 14 | Form of Earnest Money (Bank Guarantee) | 42 |\n| 15 | Technical Bid Format A,B,C,D& E | 43-48 |\n",
+    "jorbagh": "GOVERNMENT OF INDIA MINISTRY OF ENVIRONMENT, FOREST& CLIMATE CHANGE CIVIL CONSTRUCTION UNIT\n\nNIT No.: 20/e-NIT/EE/CED-I/CCU/2025-26 (Recall)\n\n#### Notice Inviting e-Tender\n\nName of Work: - Modification of existing 5 cabins at 3rd & 6th floors of Vayu wing, Construction of roof top morcha, Providing polycarbonate sheet and concertina coil at existing compound wall and Automation/ Motorized operation existing entry & exit gate no. 2,3 & 6 at IPB, MoEF&CC, Jor Bagh, New Delhi. (SH: Civil & Electrical Works)\n\nEstimated Cost: - Rs. 63,09,958/-\n\nEMD Cost: - Rs. 1,26,199/-(March, 2026)\n\nISSUED BY EXECUTIVE ENGINEER, CED-I, CCU, MoEF&CC\n\nINDEX\n\n| --- | --- | --- |\n| Name of work | : Modification of existing 5 cabins at 3rd & 6th floors of Vayu wing, Construction of roof top morcha, Providing polycarbonate sheet and compound wall and Automation/ existing entry & exit gate MoEF&CC, Jor Bagh, New Electrical Works) | concertina coil at existing Motorized operation no. 2,3 & 6 at IPB, Delhi. (SH: Civil & |\n| NIT No | : 20/e-NIT/EE/CED-I/CCU/2025-26 (Recall) | |\n| Estimated Cost | : Rs 63,09,958/- (Civil: Rs. 51,24,184/- +Electrical: 11,85,774/-)/- | |\n| Amount of Earnest Money Deposit | : Rs. 1,26,199/- | |\n| Last date of submission of bid | : 27.03.2026 | |\n| To be filled by EMD receiving Executive Engineer | | |\n| Name of contractor | : | |\n| Form of EMD | : | |\n| Amount of Earnest Money Deposit | : | |\n| Date of Submission of EMD | : | |\n",
+}
+
+
 SAMPLES = {
-    "samples_trim/nit_esic_warangal.txt": dict(
-        estimated_cost=2670003, emd=53400, nit_no="10/2026-27/PMD/RO-HYD/TG/ARM/C-4",
-        bid_end="2026-12-31T16:00:00", technical_open="2027-01-01T16:00:00"),
-    "samples_trim/nit_moef_jorbagh.txt": dict(
-        estimated_cost=6309958, emd=126199, bid_end="2026-03-27T00:00:00"),
-    "samples_trim/nit_esic_sanathnagar.txt": dict(
-        estimated_cost=41081968, emd=821639, bid_end="2026-06-12T15:00:00"),
+    "warangal": dict(estimated_cost=2670003, emd=53400,
+                     nit_no="10/2026-27/PMD/RO-HYD/TG/ARM/C-4",
+                     bid_end="2026-12-31T16:00:00", technical_open="2027-01-01T16:00:00"),
+    "jorbagh": dict(estimated_cost=6309958, emd=126199, bid_end="2026-03-27T00:00:00"),
+    "sanathnagar": dict(estimated_cost=41081968, emd=821639,
+                        bid_end="2026-06-12T15:00:00"),
 }
 
 
 def selftest():
+    """Parse the three header excerpts below and check the numbers."""
     failures = 0
-    here = os.path.dirname(os.path.abspath(__file__))
     for name, expected in SAMPLES.items():
-        record = parse(load_text(os.path.join(here, name)))
+        record = parse(INLINE_SAMPLES[name])
         for field, want in expected.items():
             got = record.get(field)
             if isinstance(got, dt.datetime):
